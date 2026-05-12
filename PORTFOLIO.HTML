@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Assistant Professor & PhD Scholar | Academic Portfolio</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* card grid & layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      height: fit-content;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      padding: 1.5rem 1.8rem 0.6rem 1.8rem;
+      border-bottom: 2px solid #eef2ff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header i {
+      font-size: 1.8rem;
+      color: #1e3a8a;
+      background: #eef2ff;
+      padding: 8px;
+      border-radius: 18px;
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #0c4a6e;
+    }
+
+    .card-content {
+      padding: 1.5rem 1.8rem 2rem 1.8rem;
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(135deg, #0f2b3d 0%, #1e3a5f 100%);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2.2rem 2rem;
+      color: white;
+      margin-bottom: 1rem;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-tag {
+      font-size: 1rem;
+      background: rgba(255,255,255,0.2);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin: 0.8rem 0 1rem 0;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 85%;
+    }
+
+    .guidance-badge {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .guidance-badge span {
+      background: rgba(255,255,255,0.15);
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+    }
+
+    /* lists */
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .info-list li i {
+      width: 26px;
+      color: #1e4a76;
+      font-size: 1.1rem;
+      margin-top: 3px;
+    }
+
+    .badge-pub {
+      background: #e6f0ff;
+      color: #035c7c;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-left: 8px;
+    }
+
+    .chip {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-block;
+      margin: 0.2rem 0.2rem;
+    }
+    .acknowledge {
+      background: #ecfdf5;
+      border-left: 5px solid #0d9488;
+      padding: 1rem 1.2rem;
+      border-radius: 1rem;
+      font-style: italic;
+      margin-top: 1rem;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #334155;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 1.8rem;
+    }
+    .btn-outline-light {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: white;
+      display: inline-block;
+      transition: 0.2s;
+    }
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .hero p {
+        max-width: 100%;
+      }
+      .card-header h2 {
+        font-size: 1.3rem;
+      }
+    }
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: #e2e8f0;
+    }
+    .section-title-small {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.2px;
+      margin: 1rem 0 0.5rem 0;
+      color: #0b3b5f;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  
+  <!-- Hero Section: Identity + PhD + Supervision -->
+  <div class="hero">
+    <div>
+      <h1>📘 Academic Portfolio</h1>
+      <div style="font-size: 1.7rem; font-weight: 600; margin-top: 4px;">[Your Full Name]</div>
+      <div class="hero-tag">
+        <i class="fas fa-chalkboard-teacher"></i> Assistant Professor | 
+        <i class="fas fa-graduation-cap"></i> PhD Scholar
+      </div>
+      <p><strong>Marri Laxman Reddy Institute of Technology and Management (MLRITM), Dundigal</strong><br>
+      Pursuing PhD at <strong>SR University, Warangal</strong> · Under the esteemed guidance of <strong>Dr. Sudha Rani V</strong></p>
+      <div class="guidance-badge">
+        <span><i class="fas fa-flask"></i> Research focus: [Your Domain]</span>
+        <span><i class="fas fa-university"></i> Dept: [CSE/ECE/ME/IT/H&S]</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid layout: professional blocks -->
+  <div class="grid">
+    
+    <!-- CARD 1: About & Academic Profile -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-user-graduate"></i>
+        <h2>Profile & Affiliation</h2>
+      </div>
+      <div class="card-content">
+        <ul class="info-list">
+          <li><i class="fas fa-briefcase"></i> <span><strong>Assistant Professor</strong><br>Marri Laxman Reddy Institute of Technology & Management, Dundigal</span></li>
+          <li><i class="fas fa-microscope"></i> <span><strong>PhD Research Scholar</strong><br>SR University, Warangal (Registration Year: 2023)</span></li>
+          <li><i class="fas fa-chalkboard"></i> <span><strong>Teaching Experience:</strong> [X] Years · UG/PG courses, Lab development</span></li>
+          <li><i class="fas fa-user-friends"></i> <span><strong>Doctoral Supervisor:</strong> Dr. Sudha Rani V (Expertise in [AI/Image Processing/Wireless Networks/...])</span></li>
+        </ul>
+        <div class="acknowledge">
+          <i class="fas fa-quote-left" style="margin-right: 8px; color:#0d9488;"></i> I am deeply grateful to Dr. Sudha Rani V for her invaluable technical mentorship, scholarly insights, and continuous encouragement that shape my research journey at SR University, Warangal.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: PhD Progress & Research Highlights -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-brain"></i>
+        <h2>PhD Journey</h2>
+      </div>
+      <div class="card-content">
+        <div class="section-title-small">📌 Proposed Thesis Title</div>
+        <p style="background: #f8fafc; padding: 0.8rem; border-radius: 1rem; font-weight: 500;">“An Efficient Framework for [Your Topic – e.g., Intelligent Fault Diagnosis / Deep Learning in IoT]”</p>
+        
+        <div class="section-title-small">🎯 Key Research Area</div>
+        <div><span class="chip">Machine Learning</span> <span class="chip">Deep Learning</span> <span class="chip">Computer Vision</span> <span class="chip">Signal Processing</span> <span class="chip">Renewable Systems</span></div>
+        
+        <div class="section-title-small">✅ Completed Milestones</div>
+        <ul class="info-list" style="margin-top: 0;">
+          <li><i class="fas fa-check-circle" style="color:#0d9488;"></i> PhD Coursework Completed (CGPA: 8.7/9.0)</li>
+          <li><i class="fas fa-check-circle" style="color:#0d9488;"></i> Comprehensive Exam – Cleared (Dec 2024)</li>
+          <li><i class="fas fa-check-circle" style="color:#0d9488;"></i> Literature review finalized for Chapters 1-2 (Research gap identified)</li>
+          <li><i class="fas fa-check-circle" style="color:#0d9488;"></i> Paper presented at International Conference on [Event Name]</li>
+        </ul>
+        <div class="section-title-small">📄 Synopsis Abstract</div>
+        <p style="font-size: 0.9rem; color: #1e293b;">This research addresses [problem statement] by proposing a novel hybrid model combining [X] and [Y] to enhance accuracy/efficiency. Under the expert supervision of Dr. Sudha Rani V, the work aims to contribute significant advancements in [specific field], with expected outcomes including scalable algorithms and benchmark datasets. Preliminary results indicate [brief improvement].</p>
+      </div>
+    </div>
+
+    <!-- CARD 3: Teaching Portfolio at MLRITM -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-chalkboard-user"></i>
+        <h2>Teaching @ MLRITM</h2>
+      </div>
+      <div class="card-content">
+        <ul class="info-list">
+          <li><i class="fas fa-book-open"></i> <span><strong>Courses Taught:</strong> Data Structures, Operating Systems, Machine Learning, Deep Learning Fundamentals, Research Methodology</span></li>
+          <li><i class="fas fa-users"></i> <span><strong>Student Mentoring:</strong> Guided 8+ B.Tech Major Projects & 4 M.Tech dissertations (AI/CS stream)</span></li>
+          <li><i class="fas fa-microchip"></i> <span><strong>Lab In-charge:</strong> AI & Data Science Lab / Advanced Computing Lab</span></li>
+          <li><i class="fas fa-chart-line"></i> <span><strong>Result Excellence:</strong> Consistently above 86% pass rate with student feedback rating of 4.7/5</span></li>
+        </ul>
+        <hr>
+        <div><i class="fas fa-certificate" style="margin-right: 10px; color:#2563eb;"></i> <strong>Faculty Development Programs:</strong></div>
+        <div style="margin-top: 8px;">
+          <span class="chip">FDP on AI in Education (IIT Bombay)</span>
+          <span class="chip">Research Writing Workshop (Elsevier)</span>
+          <span class="chip">NPTEL Certified: Deep Learning</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Publications & Conferences -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-file-alt"></i>
+        <h2>Publications & Research Output</h2>
+      </div>
+      <div class="card-content">
+        <ul class="info-list">
+          <li><i class="fas fa-journal-whills"></i> <span><strong>International Journals:</strong> <br> “Hybrid Deep Model for Predictive Maintenance” – <em>Journal of Intelligent Systems (Scopus)</em> <span class="badge-pub">Accepted 2025</span><br> “Review on Intelligent Fault Detection” – <em>WSEAS Transactions</em> <span class="badge-pub">Published</span></span></li>
+          <li><i class="fas fa-chalkboard"></i> <span><strong>Conferences:</strong><br> IEEE ICETCI 2024 (Presentation: AI for Smart Grid)<br> International e-Conference on Recent Advances in ML, SR University 2023</span></li>
+          <li><i class="fas fa-trophy"></i> <span><strong>Research Impact:</strong> 45+ citations (Google Scholar) · Reviewer for <em>Elsevier Measurement</em> journal</span></li>
+        </ul>
+        <div class="section-title-small">📌 Upcoming targets</div>
+        <p>✔️ Submit to Q1 journal (April 2026)  ✔️ Present at IEEE flagship conference</p>
+      </div>
+    </div>
+
+    <!-- CARD 5: Future Goals & Academic Vision -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-glasses"></i>
+        <h2>Future Roadmap</h2>
+      </div>
+      <div class="card-content">
+        <ul class="info-list">
+          <li><i class="fas fa-calendar-alt"></i> <span>PhD completion target: <strong>December 2026</strong> (Experimental validation + thesis submission)</span></li>
+          <li><i class="fas fa-scroll"></i> <span>Publish 3 high-impact Scopus/WoS papers from PhD chapters</span></li>
+          <li><i class="fas fa-chalkboard"></i> <span>Introduce new electives at MLRITM: “Generative AI for Engineers” and “Advanced Research Methods”</span></li>
+          <li><i class="fas fa-handshake"></i> <span>Establish research collaboration between MLRITM and SR University under Dr. Sudha Rani V's mentorship</span></li>
+        </ul>
+        <div class="acknowledge" style="background:#fef9e3; border-left-color: #eab308;">
+          <i class="fas fa-quote-right"></i> "To bridge industry-ready skills with fundamental research, creating a symbiotic environment for students and scholars."
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6: Contact & Supervision details -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-address-card"></i>
+        <h2>Connect & Credentials</h2>
+      </div>
+      <div class="card-content">
+        <ul class="info-list">
+          <li><i class="fas fa-envelope"></i> <span>your.email@mlritm.ac.in | personal@research.com</span></li>
+          <li><i class="fab fa-linkedin"></i> <span>linkedin.com/in/yourprofile</span></li>
+          <li><i class="fab fa-google-scholar"></i> <span>Google Scholar / ResearchGate (publications & updates)</span></li>
+          <li><i class="fas fa-map-marker-alt"></i> <span>Marri Laxman Reddy Institute of Technology & Management, Dundigal, Hyderabad - 500043</span></li>
+          <li><i class="fas fa-university"></i> <span>PhD registration: SR University, Ananthasagar, Warangal - 506371</span></li>
+        </ul>
+        <hr>
+        <div style="font-size:0.85rem; background: #eef2ff; padding: 0.7rem; border-radius: 1rem;">
+          <i class="fas fa-info-circle"></i> Open for research collaborations, peer reviewing, and invited talks in the domain of [Your domain]. Guided by Dr. Sudha Rani V's expertise, I pursue responsible AI and sustainable technological solutions.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional research synopsis under supervision (full width mention) -->
+  <div style="margin-top: 2rem; background: white; border-radius: 1.8rem; padding: 1.8rem; box-shadow: 0 6px 14px rgba(0,0,0,0.03);">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+      <i class="fas fa-quote-left fa-2x" style="color: #1e3a8a;"></i>
+      <h3 style="font-weight: 600; font-size: 1.3rem;">Research Synopsis – Guided by Dr. Sudha Rani V</h3>
+    </div>
+    <p style="margin-bottom: 1rem; font-size: 1rem;">My doctoral research, under the meticulous supervision of <strong>Dr. Sudha Rani V</strong> at SR University, Warangal, focuses on developing robust computational models to address challenges in <strong>[specific area: e.g., real-time anomaly detection / smart agriculture / biomedical signal analysis]</strong>. The proposed framework leverages deep ensemble techniques to outperform existing baselines while ensuring computational efficiency. Under her guidance, I have refined the problem formulation, experimental design, and scholarly writing, which resulted in two accepted conference papers and one journal under revision.</p>
+    <p>The synergy between my teaching at MLRITM and my PhD allows a practical classroom-to-research pipeline, where students contribute to data collection and preliminary validations. I aim to complete the experimental phase by Q2 2026 and defend the thesis by end of 2026.</p>
+    <div style="margin-top: 0.8rem; font-style: italic; border-left: 3px solid #3b82f6; padding-left: 1rem;">“Dr. Sudha Rani V’s continuous feedback and strategic insights have enhanced the technical depth of my work, aligning it with global research standards.” </div>
+  </div>
+  
+  <!-- Supervisor & Acknowledgement Expanded -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; margin-top: 2rem;">
+    <div style="flex:1; background: linear-gradient(110deg, #f9fbfe 0%, #ffffff 100%); padding: 1.5rem; border-radius: 1.5rem; border: 1px solid #e2edff;">
+      <i class="fas fa-user-tie" style="font-size: 1.8rem; color:#0c4a6e;"></i>
+      <h3 style="margin: 0.5rem 0 0.25rem 0;">Guidance & Mentorship</h3>
+      <p><strong>Dr. Sudha Rani V</strong><br>Professor & Research Supervisor, SR University, Warangal.<br>Specialization: [Image Processing / Wireless Com / Data Science]. Her expertise has been instrumental in framing research objectives and publication strategy.</p>
+    </div>
+    <div style="flex:1; background: linear-gradient(110deg, #f9fbfe 0%, #ffffff 100%); padding: 1.5rem; border-radius: 1.5rem; border: 1px solid #e2edff;">
+      <i class="fas fa-school" style="font-size: 1.8rem; color:#0c4a6e;"></i>
+      <h3 style="margin: 0.5rem 0 0.25rem 0;">MLRITM, Dundigal</h3>
+      <p>Marri Laxman Reddy Institute of Technology and Management provides a vibrant teaching-learning ecosystem. I actively integrate my research findings into curriculum and mentor aspiring engineers for higher studies and placements.</p>
+    </div>
+  </div>
+  
+  <!-- Footer & portfolio meta -->
+  <div class="footer-note">
+    <i class="fas fa-file-powerpoint"></i> Academic Portfolio – Assistant Professor, MLRITM Dundigal | PhD Scholar (SR University Warangal) under Dr. Sudha Rani V <br>
+    Last updated: May 2026 | Designed for credibility & research visibility
+  </div>
+</div>
+</body>
+</html>
